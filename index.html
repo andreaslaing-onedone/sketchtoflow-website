@@ -306,6 +306,9 @@ footer { background: var(--deep); margin-top: 0; }
 .nope { margin-top: 64px; padding: clamp(28px, 5vw, 60px); border-radius: 28px; background: var(--mist); } .nope h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); } .nope ul { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 22px 48px; } .nope li { color: var(--soft); max-width: 48ch; } .nope b { display: block; color: var(--text); font-size: 1.15rem; } @media (min-width: 760px) { .nope ul { grid-template-columns: 1fr 1fr; } }
 .way.steps li:last-child { border-color: var(--volt); } .steps h3 { font-size: 1.6rem; letter-spacing: -.03em; } .steps .cost { margin-top: 4px; font-weight: 600; } .steps .soft { margin-top: 12px; } .steps .leave { margin-top: 16px; } @media (min-width: 700px) { .way.steps { grid-template-columns: 1fr; } } @media (min-width: 900px) { .way.steps { grid-template-columns: repeat(3, 1fr); gap: 44px; } }
 .first .go a[href="#offer"] { display: grid; }
+.topbox { margin-top: 24px; max-width: min(520px, 100%); padding: 14px; border-radius: 16px; background: #fff3b8; } .topbox label { display: block; margin-bottom: 8px; font-weight: 600; } .topbox div { display: flex; gap: 6px; padding: 6px; border-radius: 14px; background: #fff; } .topbox div:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; } .topbox input { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; border: 0; border-radius: 11px; background: none; color: #10182b; font-size: 1.0625rem; } .topbox input:focus { outline: none; } .topbox input::placeholder { color: #5f6a80; } .topbox .btn { flex: none; padding: 0 20px; }
+.first .go { margin-top: 14px; } @media (min-width: 900px) { .topbox { max-width: min(470px, 38vw); } }
+@media (min-width: 900px) and (max-height: 760px) { .first .watch { display: none; } .first { padding-top: 84px; } }
 .links .btn { padding: 10px 18px; } .links .btn:hover { text-decoration: none; }
 .float { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 22px 0 18px; border-radius: 30px; background: var(--note); color: #131c66; font-weight: 700; text-decoration: none; box-shadow: 0 12px 30px -10px #0e1445b0; transition: translate .3s, opacity .3s; } .float.away { translate: 0 90px; opacity: 0; visibility: hidden; }
 .writer { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: clamp(22px, 4vw, 36px); border: 0; border-radius: 24px; background: #fff; color: var(--text); overflow: auto; } .writer::backdrop { background: #0e1445b8; } .writer form { display: grid; gap: 16px; } .writer h2 { font-size: 2rem; } .w-head { display: flex; justify-content: space-between; align-items: center; } .w-head .w-close { width: 48px; height: 48px; margin: -8px -10px -8px 0; border: 0; border-radius: 12px; background: none; display: grid; place-items: center; cursor: pointer; } .w-head .w-close:hover { background: var(--mist); }
@@ -331,7 +334,11 @@ footer { background: var(--deep); margin-top: 0; }
   <div class="wrap panel first">
     <h1><span class="dream">Your busywork.</span> <span class="build">On autopilot.</span></h1>
     <p class="lead">Emails, voicemails, sticky notes, and someone still types it all in by hand. We bring AI into your office. It reads, sorts and drafts, and you just say yes.</p>
-    <div class="go"><a class="btn" href="#contact" data-write>Write to us</a><a href="#offer">See what we do</a></div>
+    <form class="topbox" id="ask" action="#contact">
+      <label for="ask-text">What takes too long at your place?</label>
+      <div><input id="ask-text" maxlength="400" autocomplete="off" enterkeyhint="send" placeholder="Typing in orders"><button class="btn" type="submit">Write to us</button></div>
+    </form>
+    <div class="go"><span>The first talk is free.</span><a href="#offer">See what we do</a></div>
     <p class="watch">scroll and watch it get easier <svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 8 1 17 1 27"/><path d="M5 22c3 2 6 5 8 9 1-4 4-7 8-9"/></svg></p>
   </div>
   <div class="scene" id="scene">
@@ -964,8 +971,13 @@ footer { background: var(--deep); margin-top: 0; }
   [].forEach.call(box.querySelectorAll('.w-close'), function (b) { b.addEventListener('click', function () { box.close(); }); });
   box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
   if (location.hash === '#write') open();
+  // The small field at the top hands its text to the message window, where only name and email are missing.
+  $('ask').addEventListener('submit', function (e) {
+    var v = $('ask-text').value.trim(); open(e);
+    if (v && !form.hidden) { $('w-text').value = v; $('w-text').removeAttribute('aria-invalid'); $('w-name').focus(); }
+  });
   // The floating button steps aside while another way to write is on screen.
-  if ('IntersectionObserver' in window) { var seen = new Map(), io = new IntersectionObserver(function (x) { x.forEach(function (i) { seen.set(i.target, i.isIntersecting); }); float.classList.toggle('away', Array.from(seen.values()).some(Boolean)); }); io.observe(contact); io.observe(document.querySelector('.first .go')); }
+  if ('IntersectionObserver' in window) { var seen = new Map(), io = new IntersectionObserver(function (x) { x.forEach(function (i) { seen.set(i.target, i.isIntersecting); }); float.classList.toggle('away', Array.from(seen.values()).some(Boolean)); }); io.observe(contact); io.observe($('ask')); }
   var fields = ['w-text', 'w-name', 'w-email'].map($);
   function check(f) { var ok = f.value.trim() !== '' && f.checkValidity(); if (ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true'); return ok; }
   fields.forEach(function (f) { f.addEventListener('input', function () { if (f.hasAttribute('aria-invalid')) check(f); }); });
