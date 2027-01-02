@@ -295,11 +295,22 @@ footer { background: var(--deep); margin-top: 0; }
 .need { position: relative; } .need summary { list-style: none; display: grid; place-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #10182b40; border-radius: 10px; font-weight: 600; font-size: 1rem; white-space: nowrap; cursor: pointer; } .need summary::-webkit-details-marker { display: none; } .need summary:hover, .need[open] summary { background: #fff; }
 .need-box { position: absolute; z-index: 9; right: 0; top: calc(100% + 10px); width: min(340px, calc(100vw - 2 * var(--edge))); padding: 22px; border-radius: 16px; background: #fff; color: #10182b; box-shadow: 0 24px 50px -20px #10182b99; } .need-box p { font-size: 1rem; } .need-box b { display: block; margin-bottom: 4px; font-size: 1.15rem; }
 .need-box .icons { display: flex; align-items: center; gap: 10px; margin: 16px 0; color: var(--soft); line-height: 1.35; } .need-box img { border-radius: 11px; flex: none; } .need-box .btn { display: block; text-align: center; color: #fff; }
-@media (min-width: 880px) and (max-width: 1120px) { .links a[href="#worth"], .links a[href="#contact"] { display: none; } }
-.where { background: #fff; } .spots { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 44px 40px; } .spots h3 { margin-top: 24px; font-size: 1.35rem; font-weight: 600; letter-spacing: -.02em; } .spots .soft { margin-top: 8px; max-width: 38ch; }
-.stick { width: 200px; height: 150px; display: grid; place-content: center; padding: 14px 18px; background: var(--note); color: #1d2b9a; font: 400 2.1rem/.95 "Reenie Beanie", cursive; rotate: -2.5deg; box-shadow: 0 16px 24px -16px #10182b80; } .spots li:nth-child(2) .stick { background: #ff9fc6; rotate: 1.8deg; } .spots li:nth-child(3) .stick { background: #8fcfff; rotate: -1.2deg; }
-.pick-one { margin-top: 48px; font-size: 1.125rem; max-width: 60ch; } @media (min-width: 820px) { .spots { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 880px) and (max-width: 1120px) { .links a[href="#worth"], .links a[href="#questions"] { display: none; } }
 .insta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.offer { background: #fff; padding-top: 20px !important; } .offer .sub { margin-top: 16px; max-width: 46ch; font-size: 1.25rem; color: var(--soft); }
+.jobs { list-style: none; margin: 46px 0 0; padding: 0; } .jobs li { display: grid; gap: 16px; padding: 28px 0; border-top: 1px solid var(--line); } .jobs h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+.comes { display: flex; align-items: center; gap: 20px; color: var(--soft); } .stick { flex: none; width: 158px; min-height: 84px; display: grid; place-content: center; padding: 12px 14px; background: var(--note); color: #1d2b9a; font: 400 1.6rem/.92 "Reenie Beanie", cursive; rotate: -2.5deg; box-shadow: 0 14px 20px -14px #10182b80; } .b .stick { background: #8fcfff; rotate: 1.8deg; } .p .stick { background: #ff9fc6; rotate: -1.6deg; } .g .stick { background: #c9ee62; rotate: 2deg; }
+.gets { font-weight: 600; font-size: 1.15rem; line-height: 1.4; } .gets b, .leave b { display: block; font-weight: 500; font-size: 1rem; color: var(--volt); }
+@media (min-width: 900px) { .jobs li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.25fr); gap: 36px; align-items: center; } }
+.else { margin-top: 30px; font-size: 1.125rem; max-width: 62ch; } .else a { font-weight: 600; text-underline-offset: 5px; }
+.nope { margin-top: 64px; padding: clamp(28px, 5vw, 60px); border-radius: 28px; background: var(--mist); } .nope h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); } .nope ul { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 22px 48px; } .nope li { color: var(--soft); max-width: 48ch; } .nope b { display: block; color: var(--text); font-size: 1.15rem; } @media (min-width: 760px) { .nope ul { grid-template-columns: 1fr 1fr; } }
+.way.steps li:last-child { border-color: var(--volt); } .steps h3 { font-size: 1.6rem; letter-spacing: -.03em; } .steps .cost { margin-top: 4px; font-weight: 600; } .steps .soft { margin-top: 12px; } .steps .leave { margin-top: 16px; } @media (min-width: 700px) { .way.steps { grid-template-columns: 1fr; } } @media (min-width: 900px) { .way.steps { grid-template-columns: repeat(3, 1fr); gap: 44px; } }
+.first .go a[href="#offer"] { display: grid; }
+.links .btn { padding: 10px 18px; } .links .btn:hover { text-decoration: none; }
+.float { position: fixed; z-index: 60; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 22px 0 18px; border-radius: 30px; background: var(--note); color: #131c66; font-weight: 700; text-decoration: none; box-shadow: 0 12px 30px -10px #0e1445b0; transition: translate .3s, opacity .3s; } .float.away { translate: 0 90px; opacity: 0; visibility: hidden; }
+.writer { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: clamp(22px, 4vw, 36px); border: 0; border-radius: 24px; background: #fff; color: var(--text); overflow: auto; } .writer::backdrop { background: #0e1445b8; } .writer form { display: grid; gap: 16px; } .writer h2 { font-size: 2rem; } .w-head { display: flex; justify-content: space-between; align-items: center; } .w-head .w-close { width: 48px; height: 48px; margin: -8px -10px -8px 0; border: 0; border-radius: 12px; background: none; display: grid; place-items: center; cursor: pointer; } .w-head .w-close:hover { background: var(--mist); }
+.writer label { display: block; margin-bottom: 6px; font-weight: 600; } .writer input, .writer textarea { width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid #8a94a8; border-radius: 12px; background: #fff; color: var(--text); font-size: 1.0625rem; } .writer textarea { min-height: 112px; resize: vertical; } .writer .error { display: none; margin-top: 6px; color: #b3261e; font-weight: 500; } .writer [aria-invalid="true"] { border-color: #b3261e; box-shadow: none; } .writer [aria-invalid="true"] ~ .error { display: block; } .writer .problem { color: #b3261e; } .w-fine, .w-other { font-size: 1rem; color: var(--soft); } .w-other { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); } .writer .btn { justify-self: start; min-height: 54px; font-size: 1.1rem; color: #fff; } #w-sent p { margin: 12px 0 20px; }
+@media (max-width: 759px) { .writer { width: 100vw; max-width: none; margin: auto 0 0; border-radius: 24px 24px 0 0; } footer { padding-bottom: 92px; } } @media (prefers-reduced-motion: reduce) { .float { transition: none; } }
 </style>
 </head>
 <body>
@@ -309,7 +320,7 @@ footer { background: var(--deep); margin-top: 0; }
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 15c1.3-11.3 10.7-11.3 12 0s10.7 11.3 12 0 10.700-11.300 12 0 10.700 11.300 12 0" fill="none" stroke="#1d2b9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 39.5c7.5-6 16.500-6 24 0s16.500 6 24 0" fill="none" stroke="#1d2b9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 57H56" fill="none" stroke="#1d2b9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>SketchToFlow<small>by Andreas Laing</small></span>
     </a>
-    <nav class="links" aria-label="Main"><a href="#try">Try it</a><a href="#where">Where it helps</a><a href="#worth">Is it worth it?</a><a href="#how">How we start</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+    <nav class="links" aria-label="Main"><a href="#offer">What we do</a><a href="#try">Try it</a><a href="#worth">Is it worth it?</a><a href="#how">How we start</a><a href="#questions">Questions</a><a class="btn" href="#contact" data-write>Write to us</a></nav>
     <details class="need" id="need"><summary>Need an app?</summary><div class="need-box">
       <p><b>We build iPhone apps, too.</b> Small ones, for coaches, studios, clubs and anyone with an idea. That side of our work is called SketchToTap.</p>
       <p class="icons"><img src="assets/onedone-icon.webp" alt="ONEdone" width="44" height="44"><img src="assets/laing-icon.webp" alt="Laing Innotech" width="44" height="44"><span>Two of our apps are on the App Store</span></p>
@@ -320,7 +331,7 @@ footer { background: var(--deep); margin-top: 0; }
   <div class="wrap panel first">
     <h1><span class="dream">Your busywork.</span> <span class="build">On autopilot.</span></h1>
     <p class="lead">Emails, voicemails, sticky notes, and someone still types it all in by hand. We bring AI into your office. It reads, sorts and drafts, and you just say yes.</p>
-    <div class="go"><a class="btn" href="#contact">Tell us what eats your time</a><a href="#try">Try it yourself</a></div>
+    <div class="go"><a class="btn" href="#contact" data-write>Write to us</a><a href="#offer">See what we do</a></div>
     <p class="watch">scroll and watch it get easier <svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 8 1 17 1 27"/><path d="M5 22c3 2 6 5 8 9 1-4 4-7 8-9"/></svg></p>
   </div>
   <div class="scene" id="scene">
@@ -331,12 +342,37 @@ footer { background: var(--deep); margin-top: 0; }
     <section class="panel"><h2>Then it sorts.</h2><p class="lead">Quotes, orders, invoices. We start with the pile that hurts most.</p></section>
     <section class="panel"><h2>It drafts the work.</h2><p class="lead">With your prices. If something’s missing, it asks.</p></section>
     <section class="panel"><h2>You say yes.</h2><p class="lead">Nothing goes out without you.</p></section>
-    <section class="panel"><h2>Desk clear.</h2><div class="go"><a class="btn" href="#contact">Tell us what eats your time</a></div></section>
+    <section class="panel"><h2>Desk clear.</h2><div class="go"><a class="btn" href="#contact" data-write>Tell us what eats your time</a></div></section>
   </div>
 </div>
 
 <main>
 <div class="melt calm" aria-hidden="true"></div>
+<section class="plain offer" id="offer">
+  <div class="wrap">
+    <h2>What we take off your desk</h2>
+    <p class="sub">Five jobs that eat up office time. We start with one of them, the one that costs you the most.</p>
+    <ul class="jobs">
+        <li><h3>Quotes</h3><p class="comes y"><span class="stick" aria-hidden="true">4 roller sections + 8 photo eyes, by Friday??</span><span>A request by email, voicemail or note</span></p><p class="gets"><b>You get</b>A draft quote with the prices from your list.</p></li>
+        <li><h3>Orders</h3><p class="comes b"><span class="stick" aria-hidden="true">PO 4711 is in the inbox somewhere</span><span>An order by email or PDF</span></p><p class="gets"><b>You get</b>An entry that’s ready to check, with anything unclear marked.</p></li>
+        <li><h3>Delivery slips and invoices</h3><p class="comes p"><span class="stick" aria-hidden="true">PO says 8, slip says 7?!</span><span>The order, the slip and the invoice</span></p><p class="gets"><b>You get</b>A list of what’s missing and what doesn’t match.</p></li>
+        <li><h3>Email</h3><p class="comes g"><span class="stick" aria-hidden="true">47 unread. again</span><span>A full inbox</span></p><p class="gets"><b>You get</b>Messages sorted by topic, each with a reply to look over.</p></li>
+        <li><h3>Follow-ups</h3><p class="comes y"><span class="stick" aria-hidden="true">did anyone call them back?</span><span>Open quotes and unanswered requests</span></p><p class="gets"><b>You get</b>One list, with a friendly message ready for each.</p></li>
+    </ul>
+    <p class="else">Something else? If it comes up often and mostly goes the same way, there’s a good chance we can do it. <a href="#contact" data-write>Ask us</a></p>
+    <div class="nope">
+      <h2>What we don’t do</h2>
+      <ul>
+        <li><b>Act without you.</b> Sending, ordering, paying and deleting always stay with a person.</li>
+        <li><b>Set your prices.</b> They come from your list. Custom work priced from drawings isn’t a good fit.</li>
+        <li><b>Touch sensitive files.</b> No health records, job applications, payroll or bank details.</li>
+        <li><b>Sell you software.</b> If the program you have can already do it, we’ll tell you.</li>
+        <li><b>Automate small stuff.</b> If a job takes less than about 50 hours a month, it usually won’t pay off.</li>
+        <li><b>Work nights and weekends.</b> We answer on business days. If something stops, your team works the way it did before.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 <div class="tryit">
   <div class="wrap"><h2>Try it yourself</h2><p class="sub">Write a request the way a customer would, and see what comes out.</p></div>
   <section class="wide" id="try" aria-labelledby="try-title">
@@ -365,18 +401,6 @@ footer { background: var(--deep); margin-top: 0; }
     <p class="sr" id="say" aria-live="polite"></p>
   </section>
 </div>
-
-  <section class="plain where" id="where">
-    <div class="wrap">
-      <h2>Does one of these sound familiar?</h2>
-      <ul class="spots">
-        <li><p class="stick" aria-hidden="true">everything waits for me</p><h3>Work piles up at one desk</h3><p class="soft">Quotes, questions and approvals all wait for the same person. We get them ready, so all that’s left is a yes.</p></li>
-        <li><p class="stick" aria-hidden="true">didn’t I type this already?</p><h3>Things get typed twice</h3><p class="soft">Orders, invoices and packing slips are already written down somewhere. AI can move them over, and your people check.</p></li>
-        <li><p class="stick" aria-hidden="true">did anyone call them back?</p><h3>Requests slip through</h3><p class="soft">New requests and open quotes land on one list, each with a reply ready to look over.</p></li>
-      </ul>
-      <p class="soft pick-one">We start with the one that costs you the most time. Finding it is what the first talk is for.</p>
-    </div>
-  </section>
 
   <section class="plain trust" id="who">
     <div class="wrap">
@@ -425,13 +449,13 @@ footer { background: var(--deep); margin-top: 0; }
 
   <section class="plain" id="how">
     <div class="wrap">
-      <h2>We start with one pile</h2>
-      <ol class="way">
-        <li><h3>We talk for 30 minutes</h3><p class="soft">You walk us through the last time it happened, step by step. It’s free, and if your software can already do this, we’ll say so.</p></li>
-        <li><h3>We watch and time it</h3><p class="soft">We sit with you for an hour and see how the work really gets done. We measure it too, so nobody has to guess later.</p></li>
-        <li><h3>We build a pilot</h3><p class="soft">One process, one fixed price, about seven weeks. It runs in a test setup with requests you’ve made anonymous, next to the way you work now. When it isn’t sure, it has to ask.</p></li>
-        <li><h3>You decide</h3><p class="soft">You see the times and the mistakes, before and after. Keep it, change it or stop. All three are fine.</p></li>
+      <h2>Three steps. Stop after any of them.</h2>
+      <ol class="way steps">
+        <li><h3>First talk</h3><p class="cost">Free, 30 minutes</p><p class="soft">You walk us through the last time it happened. We ask questions and don’t sell anything.</p><p class="leave"><b>You leave with</b>an honest answer: worth it, not yet, or your software can already do it.</p></li>
+        <li><h3>Pilot</h3><p class="cost">One fixed price, about seven weeks</p><p class="soft">We sit with you for an hour and time the work. Then we build one process and test it on past requests you’ve made anonymous, next to the way you work now.</p><p class="leave"><b>You leave with</b>the times and the mistakes, before and after. Live requests aren’t part of the pilot yet.</p></li>
+        <li><h3>Keep it running</h3><p class="cost">One setup price, then a monthly price</p><p class="soft">Only if the pilot worked. We set it up for your real work, fix problems and adjust it when your lists or forms change.</p><p class="leave"><b>You get</b>a process that runs and a short report every month. Checking and approving stays with your team.</p></li>
       </ol>
+      <p class="else">You get every price in writing before you decide. <a href="#contact" data-write>Ask about your case</a></p>
     </div>
   </section>
 
@@ -499,6 +523,23 @@ footer { background: var(--deep); margin-top: 0; }
     </div>
   </section>
 </main>
+
+<a class="float" id="float" href="#contact" data-write><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Write to us</a>
+<dialog class="writer" id="writer" aria-labelledby="w-title">
+  <form id="w-form" novalidate>
+    <div class="w-head"><h2 id="w-title">Write to us</h2><button type="button" class="w-close" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p>One sentence is enough. Andreas reads it and writes back within 2 business days.</p>
+    <div><label for="w-text">What takes too long, or what do you want to know?</label><textarea id="w-text" name="process" required aria-describedby="w-text-e"></textarea><p class="error" id="w-text-e">Write a few words.</p></div>
+    <div class="pair"><div><label for="w-name">Name</label><input id="w-name" name="name" autocomplete="name" required aria-describedby="w-name-e"><p class="error" id="w-name-e">Enter your name.</p></div>
+    <div><label for="w-email">Email</label><input id="w-email" name="email" type="email" autocomplete="email" required aria-describedby="w-email-e"><p class="error" id="w-email-e">Enter an email address we can reply to.</p></div></div>
+    <div hidden><label for="w-site">Leave this empty</label><input id="w-site" name="website" tabindex="-1" autocomplete="off"></div>
+    <button class="btn" type="submit" id="w-send">Send</button>
+    <p class="problem" id="w-problem" role="alert" hidden></p>
+    <p class="w-fine">It’s free and doesn’t commit you to anything. Please don’t send customer data. <a href="privacy.html">Privacy policy</a></p>
+  </form>
+  <div id="w-sent" hidden><h2 tabindex="-1">Got it.</h2><p id="w-thanks"></p><button class="btn w-close" type="button">Close</button></div>
+  <p class="w-other">Rather write somewhere else? Send an email to <a class="mail" data-user="andreas.laing" data-host="icloud.com">Email</a> or <a href="https://ig.me/m/sketchtoflow" rel="noopener">message us on Instagram</a></p>
+</dialog>
 
 <footer><div class="wrap">
   <p>SketchToFlow by Andreas Laing, Ohio, USA</p>
@@ -912,6 +953,37 @@ footer { background: var(--deep); margin-top: 0; }
   var n = document.getElementById('need');
   document.addEventListener('click', function (e) { if (n.open && !n.contains(e.target)) n.open = false; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.open) { n.open = false; n.querySelector('summary').focus(); } });
+})();
+</script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, box = $('writer'), form = $('w-form'), float = $('float'), contact = $('contact'), busy = false;
+  if (!box.showModal) return; // Old browsers jump to the form at the bottom.
+  function open(e) { if (e) e.preventDefault(); if (!box.open) box.showModal(); if (!form.hidden) $('w-text').focus(); }
+  [].forEach.call(document.querySelectorAll('[data-write]'), function (a) { a.addEventListener('click', open); });
+  [].forEach.call(box.querySelectorAll('.w-close'), function (b) { b.addEventListener('click', function () { box.close(); }); });
+  box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+  if (location.hash === '#write') open();
+  // The floating button steps aside while another way to write is on screen.
+  if ('IntersectionObserver' in window) { var seen = new Map(), io = new IntersectionObserver(function (x) { x.forEach(function (i) { seen.set(i.target, i.isIntersecting); }); float.classList.toggle('away', Array.from(seen.values()).some(Boolean)); }); io.observe(contact); io.observe(document.querySelector('.first .go')); }
+  var fields = ['w-text', 'w-name', 'w-email'].map($);
+  function check(f) { var ok = f.value.trim() !== '' && f.checkValidity(); if (ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true'); return ok; }
+  fields.forEach(function (f) { f.addEventListener('input', function () { if (f.hasAttribute('aria-invalid')) check(f); }); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); if (busy) return;
+    var send = $('w-send'), problem = $('w-problem'), main = $('form'), bad = fields.filter(function (f) { return !check(f); });
+    problem.hidden = true; if (bad.length) { bad[0].focus(); return; }
+    if (form.elements.website.value) return; // Only bots fill this in.
+    var data = new FormData(form); data.delete('website');
+    data.append('access_key', main.elements.access_key.value); data.append('subject', main.elements.subject.value); // Same subject as the form below, the inbox rule depends on it.
+    busy = true; send.disabled = true; send.textContent = 'Sending…';
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    fetch(main.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal })
+      .then(function (res) { return res.json().then(function (j) { if (!res.ok || !j.success) throw new Error('rejected'); }); })
+      .then(function () { $('w-thanks').textContent = 'Thanks, ' + fields[1].value.trim() + '. We’ll write back to ' + fields[2].value.trim() + ' within 2 business days.'; form.hidden = true; $('w-sent').hidden = false; $('w-sent').querySelector('h2').focus(); })
+      .catch(function () { problem.textContent = 'Your message wasn’t sent. Your text is still here, so try again, or email it to ' + ['andreas.laing', 'icloud.com'].join('@') + '.'; problem.hidden = false; })
+      .then(function () { clearTimeout(timer); busy = false; send.disabled = false; send.textContent = 'Send'; });
+  });
 })();
 </script>
 </body>
